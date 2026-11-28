@@ -120,12 +120,15 @@ describe('generateIsomorphicBoard', () => {
         }
     );
 
-    it('transposeBoard is called when Math.random returns below 0.5', () => {
+    it.each([
+        ['called', 0.1],
+        ['skipped', 0.9],
+    ])('transposeBoard is %s when Math.random returns %s', (_, randomValue) => {
         const precomputed = generateBoard('easy');
 
         vi.mocked(generateBoard).mockReturnValueOnce(precomputed);
 
-        const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0.1);
+        const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(randomValue);
         const [puzzle, solution] = generateIsomorphicBoard('easy');
 
         expect(isValidSudoku(puzzle)).toBe(true);
