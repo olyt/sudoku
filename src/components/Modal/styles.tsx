@@ -1,40 +1,17 @@
 import styled from 'styled-components';
 
-export const OuterModal = styled.div`
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: rgba(0, 0, 0, 0.65);
-    z-index: 10;
-    height: 100vh;
-    width: 100vw;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    @media (min-width: ${({ theme }) =>
-            theme.breakpoints.smPlus}) and (max-width: ${({ theme }) =>
-            theme.breakpoints.lg}) {
-        height: 100dvh;
-    }
-
-    @media (max-width: ${({ theme }) => theme.breakpoints.sm}) {
-        height: 100dvh;
-    }
-`;
-
-export const InnerModal = styled.div`
+export const ModalDialog = styled.dialog`
     width: 25%;
     height: 40%;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    z-index: 15;
-    background: ${({ theme }) => theme.primaryLight};
+    padding: 0;
+    border: none;
     border-radius: 25px;
     overflow: hidden;
+    background: ${({ theme }) => theme.primaryLight};
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.65);
+    }
 
     @media (min-width: ${({ theme }) =>
             theme.breakpoints.smPlus}) and (max-width: ${({ theme }) =>
@@ -47,4 +24,14 @@ export const InnerModal = styled.div`
         width: 80%;
         height: 50%;
     }
+`;
+
+export const ModalContent = styled.div`
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
 `;

@@ -1,4 +1,4 @@
-import { FC, MouseEventHandler, useEffect, useEffectEvent } from 'react';
+import { FC, MouseEventHandler, useEffect, useRef } from 'react';
 import { leaveAfterWin } from '../../context/operations';
 import {
     useAppDispatch,
@@ -7,7 +7,7 @@ import {
 } from '../../context/AppContext';
 import WinBanner from '../WinBanner/WinBanner';
 import DifficultyBlock from '../DifficultyBlock/DifficultyBlock';
-import { InnerModal, OuterModal } from './styles';
+import { ModalContent, ModalDialog } from './styles';
 import { setModalComponent, setModalIsOpen } from '../../context/modal/actions';
 import GeneratorsBlock from '../GeneratorsBlock/GeneratorsBlock';
 import { EModalComponents } from '../../context/types';
@@ -18,12 +18,18 @@ const components: { [Key: string]: FC } = {
     WinBanner,
 };
 
+/**
+ * Native modal dialog driven by the modal state slice.
+ * @returns {React.JSX.Element} - the dialog element
+ */
 const Modal: FC = () => {
     const modal = useModal();
     const isGameWon = useIsGameWon();
     const dispatch = useAppDispatch();
+    const dialogRef = useRef<HTMLDialogElement>(null);
     const Component = components[modal.component];
 
+    /** Closes the modal in state, leaving the won game if needed. */
     const closeModal = (): void => {
         if (isGameWon) {
             dispatch(leaveAfterWin());
@@ -33,40 +39,53 @@ const Modal: FC = () => {
         dispatch(setModalComponent(EModalComponents.Empty));
     };
 
-    const closeModalOnEsc = useEffectEvent((event: KeyboardEvent): void => {
-        if (event.code === 'Escape') {
-            closeModal();
-        }
-    });
-
     useEffect(() => {
+        const dialog = dialogRef.current;
+
         if (!modal.isOpen) {
             return;
         }
 
-        document.addEventListener('keyup', closeModalOnEsc);
+        dialog?.showModal();
 
         return () => {
-            document.removeEventListener('keyup', closeModalOnEsc);
+            dialog?.close();
         };
     }, [modal.isOpen]);
 
-    const closeModalOnClick: MouseEventHandler<HTMLDivElement> = (event) => {
-        if (event.target === event.currentTarget) {
+    /** Syncs state when the browser closes the dialog (Esc, back gesture). */
+    const closeModalOnNativeClose = (): void => {
+        const wasClosedByState = !modal.isOpen;
+
+        if (wasClosedByState) {
+            return;
+        }
+
+        closeModal();
+    };
+
+    /**
+     * Closes the modal when the backdrop is clicked.
+     * @param {React.MouseEvent<HTMLDialogElement>} event - click event
+     */
+    const closeModalOnBackdropClick: MouseEventHandler<HTMLDialogElement> = (
+        event
+    ) => {
+        const isBackdropClick = event.target === event.currentTarget;
+
+        if (isBackdropClick) {
             closeModal();
         }
     };
 
-    if (!modal.isOpen) {
-        return null;
-    }
-
     return (
-        <OuterModal onClick={closeModalOnClick}>
-            <InnerModal>
-                <Component />
-            </InnerModal>
-        </OuterModal>
+        <ModalDialog
+            ref={dialogRef}
+            onClose={closeModalOnNativeClose}
+            onClick={closeModalOnBackdropClick}
+        >
+            <ModalContent>{modal.isOpen && <Component />}</ModalContent>
+        </ModalDialog>
     );
 };
 
