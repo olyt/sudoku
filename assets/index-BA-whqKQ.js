@@ -243,37 +243,18 @@ Error generating stack: `+e.message+`
         font-size: 25px;
         line-height: 50px;
     }
-`,Vo=()=>{let e=(0,x.c)(3),t=et(),n;e[0]===Symbol.for(`react.memo_cache_sentinel`)?(n=(0,k.jsx)(Bo,{children:`Congratulations! You win!`}),e[0]=n):n=e[0];let r;return e[1]===t?r=e[2]:(r=(0,k.jsxs)(k.Fragment,{children:[n,(0,k.jsx)(zo,{onClick:()=>t(z()),children:`Start New Game`})]}),e[1]=t,e[2]=r),r},Ho=e=>{let t=(0,x.c)(7),{items:n,clickHandler:r}=e,i=Uo,a;if(t[0]!==r||t[1]!==n){let e;t[3]===r?e=t[4]:(e=e=>(0,k.jsx)(zo,{onClick:()=>r(e),children:i(e)},e),t[3]=r,t[4]=e),a=n.map(e),t[0]=r,t[1]=n,t[2]=a}else a=t[2];let o;return t[5]===a?o=t[6]:(o=(0,k.jsx)(k.Fragment,{children:a}),t[5]=a,t[6]=o),o};function Uo(e){return e.charAt(0).toUpperCase().concat(e.substring(1))}var Wo=()=>{let e=(0,x.c)(5),t=et(),n;e[0]===t?n=e[1]:(n=e=>{t(co(e)),t(ge(!1)),t(_e(Ee.Empty))},e[0]=t,e[1]=n);let r=n,i;e[2]===Symbol.for(`react.memo_cache_sentinel`)?(i=Object.keys(qi),e[2]=i):i=e[2];let a;return e[3]===r?a=e[4]:(a=(0,k.jsx)(Ho,{items:i,clickHandler:r}),e[3]=r,e[4]=a),a},Go=I.div`
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: rgba(0, 0, 0, 0.65);
-    z-index: 10;
-    height: 100vh;
-    width: 100vw;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    @media (min-width: ${({theme:e})=>e.breakpoints.smPlus}) and (max-width: ${({theme:e})=>e.breakpoints.lg}) {
-        height: 100dvh;
-    }
-
-    @media (max-width: ${({theme:e})=>e.breakpoints.sm}) {
-        height: 100dvh;
-    }
-`,Ko=I.div`
+`,Vo=()=>{let e=(0,x.c)(3),t=et(),n;e[0]===Symbol.for(`react.memo_cache_sentinel`)?(n=(0,k.jsx)(Bo,{children:`Congratulations! You win!`}),e[0]=n):n=e[0];let r;return e[1]===t?r=e[2]:(r=(0,k.jsxs)(k.Fragment,{children:[n,(0,k.jsx)(zo,{onClick:()=>t(z()),children:`Start New Game`})]}),e[1]=t,e[2]=r),r},Ho=e=>{let t=(0,x.c)(7),{items:n,clickHandler:r}=e,i=Uo,a;if(t[0]!==r||t[1]!==n){let e;t[3]===r?e=t[4]:(e=e=>(0,k.jsx)(zo,{onClick:()=>r(e),children:i(e)},e),t[3]=r,t[4]=e),a=n.map(e),t[0]=r,t[1]=n,t[2]=a}else a=t[2];let o;return t[5]===a?o=t[6]:(o=(0,k.jsx)(k.Fragment,{children:a}),t[5]=a,t[6]=o),o};function Uo(e){return e.charAt(0).toUpperCase().concat(e.substring(1))}var Wo=()=>{let e=(0,x.c)(5),t=et(),n;e[0]===t?n=e[1]:(n=e=>{t(co(e)),t(ge(!1)),t(_e(Ee.Empty))},e[0]=t,e[1]=n);let r=n,i;e[2]===Symbol.for(`react.memo_cache_sentinel`)?(i=Object.keys(qi),e[2]=i):i=e[2];let a;return e[3]===r?a=e[4]:(a=(0,k.jsx)(Ho,{items:i,clickHandler:r}),e[3]=r,e[4]=a),a},Go=I.dialog`
     width: 25%;
     height: 40%;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    z-index: 15;
-    background: ${({theme:e})=>e.primaryLight};
+    padding: 0;
+    border: none;
     border-radius: 25px;
     overflow: hidden;
+    background: ${({theme:e})=>e.primaryLight};
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.65);
+    }
 
     @media (min-width: ${({theme:e})=>e.breakpoints.smPlus}) and (max-width: ${({theme:e})=>e.breakpoints.lg}) {
         width: 50%;
@@ -284,7 +265,15 @@ Error generating stack: `+e.message+`
         width: 80%;
         height: 50%;
     }
-`,qo={DifficultyBlock:Wo,GeneratorsBlock:()=>{let e=(0,x.c)(5),t=et(),n;e[0]===t?n=e[1]:(n=e=>{t(Ye(e)),t(ge(!1)),t(_e(Ee.Empty))},e[0]=t,e[1]=n);let r=n,i;e[2]===Symbol.for(`react.memo_cache_sentinel`)?(i=Object.values(we),e[2]=i):i=e[2];let a;return e[3]===r?a=e[4]:(a=(0,k.jsx)(Ho,{items:i,clickHandler:r}),e[3]=r,e[4]=a),a},WinBanner:Vo},Jo=()=>{let e=(0,x.c)(17),t=ut(),n=ht(),r=et(),i=qo[t.component],a;e[0]!==r||e[1]!==n?(a=()=>{n&&r(uo()),r(ge(!1)),r(_e(Ee.Empty))},e[0]=r,e[1]=n,e[2]=a):a=e[2];let o=a,s;e[3]===o?s=e[4]:(s=e=>{e.code===`Escape`&&o()},e[3]=o,e[4]=s);let c=(0,y.useEffectEvent)(s),l;e[5]!==c||e[6]!==t.isOpen?(l=()=>{if(t.isOpen)return document.addEventListener(`keyup`,c),()=>{document.removeEventListener(`keyup`,c)}},e[5]=c,e[6]=t.isOpen,e[7]=l):l=e[7];let u;e[8]===t.isOpen?u=e[9]:(u=[t.isOpen],e[8]=t.isOpen,e[9]=u),(0,y.useEffect)(l,u);let d;e[10]===o?d=e[11]:(d=e=>{e.target===e.currentTarget&&o()},e[10]=o,e[11]=d);let f=d;if(!t.isOpen)return null;let p;e[12]===i?p=e[13]:(p=(0,k.jsx)(Ko,{children:(0,k.jsx)(i,{})}),e[12]=i,e[13]=p);let m;return e[14]!==f||e[15]!==p?(m=(0,k.jsx)(Go,{onClick:f,children:p}),e[14]=f,e[15]=p,e[16]=m):m=e[16],m},Yo=()=>{let e=(0,x.c)(6),{currentBoard:t,solution:n}=ct(),r=lt(),i=et(),a,o;e[0]!==t||e[1]!==i||e[2]!==r||e[3]!==n?(a=()=>{let e=()=>{i(_e(Ee.WinBanner)),i(ge(!0))},a=()=>{let e=!1,r=t.every((t,r)=>t.every((t,i)=>(t&&t!==n[r][i]&&(e=!0),t?t===n[r][i]:!1)));e&&i(D(Te.Failed)),r&&i(D(Te.Win))};bb22:switch(r){case Te.InProgress:a();break bb22;case Te.Win:e()}},o=[t,i,r,n],e[0]=t,e[1]=i,e[2]=r,e[3]=n,e[4]=a,e[5]=o):(a=e[4],o=e[5]),(0,y.useEffect)(a,o)},Xo=I.div`
+`,Ko=I.div`
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+`,qo={DifficultyBlock:Wo,GeneratorsBlock:()=>{let e=(0,x.c)(5),t=et(),n;e[0]===t?n=e[1]:(n=e=>{t(Ye(e)),t(ge(!1)),t(_e(Ee.Empty))},e[0]=t,e[1]=n);let r=n,i;e[2]===Symbol.for(`react.memo_cache_sentinel`)?(i=Object.values(we),e[2]=i):i=e[2];let a;return e[3]===r?a=e[4]:(a=(0,k.jsx)(Ho,{items:i,clickHandler:r}),e[3]=r,e[4]=a),a},WinBanner:Vo},Jo=()=>{let e=(0,x.c)(20),t=ut(),n=ht(),r=et(),i=(0,y.useRef)(null),a=qo[t.component],o;e[0]!==r||e[1]!==n?(o=()=>{n&&r(uo()),r(ge(!1)),r(_e(Ee.Empty))},e[0]=r,e[1]=n,e[2]=o):o=e[2];let s=o,c,l;e[3]===t.isOpen?(c=e[4],l=e[5]):(c=()=>{let e=i.current;if(t.isOpen)return e==null||e.showModal(),()=>{e==null||e.close()}},l=[t.isOpen],e[3]=t.isOpen,e[4]=c,e[5]=l),(0,y.useEffect)(c,l);let u;e[6]!==s||e[7]!==t.isOpen?(u=()=>{t.isOpen&&s()},e[6]=s,e[7]=t.isOpen,e[8]=u):u=e[8];let d=u,f;e[9]===s?f=e[10]:(f=e=>{e.target===e.currentTarget&&s()},e[9]=s,e[10]=f);let p=f,m;e[11]!==a||e[12]!==t.isOpen?(m=t.isOpen&&(0,k.jsx)(a,{}),e[11]=a,e[12]=t.isOpen,e[13]=m):m=e[13];let h;e[14]===m?h=e[15]:(h=(0,k.jsx)(Ko,{children:m}),e[14]=m,e[15]=h);let g;return e[16]!==p||e[17]!==d||e[18]!==h?(g=(0,k.jsx)(Go,{ref:i,onClose:d,onClick:p,children:h}),e[16]=p,e[17]=d,e[18]=h,e[19]=g):g=e[19],g},Yo=()=>{let e=(0,x.c)(6),{currentBoard:t,solution:n}=ct(),r=lt(),i=et(),a,o;e[0]!==t||e[1]!==i||e[2]!==r||e[3]!==n?(a=()=>{let e=()=>{i(_e(Ee.WinBanner)),i(ge(!0))},a=()=>{let e=!1,r=t.every((t,r)=>t.every((t,i)=>(t&&t!==n[r][i]&&(e=!0),t?t===n[r][i]:!1)));e&&i(D(Te.Failed)),r&&i(D(Te.Win))};bb22:switch(r){case Te.InProgress:a();break bb22;case Te.Win:e()}},o=[t,i,r,n],e[0]=t,e[1]=i,e[2]=r,e[3]=n,e[4]=a,e[5]=o):(a=e[4],o=e[5]),(0,y.useEffect)(a,o)},Xo=I.div`
     text-align: center;
     height: 100vh;
     width: 100vw;
