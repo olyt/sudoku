@@ -8,6 +8,7 @@ import BoardGrid from '../Grids/BoardGrid';
 import { setBoard, setInitialBoard } from '../../context/boards/actions';
 import { setGameStatus } from '../../context/gameStatus/actions';
 import { setCurrentHint } from '../../context/hints/actions';
+import { setModalIsOpen } from '../../context/modal/actions';
 import { EGameStatus, IState } from '../../context/types';
 import { copyBoard, getBlankBoard } from '../../utils/boardHelper';
 
@@ -84,6 +85,12 @@ const pressKeyDown = (code: string) => {
     fireEvent.keyDown(document, { code });
 };
 
+const setModalOpen = (isOpen: boolean) => {
+    act(() => {
+        dispatchRef.current(setModalIsOpen(isOpen));
+    });
+};
+
 describe('BoardGrid', () => {
     beforeEach(() => {
         dispatchRef.current = () => null;
@@ -143,6 +150,25 @@ describe('BoardGrid', () => {
         pressKeyUp('Digit5');
 
         expect(cellAt(getCells(), 1, 1)).toBeEmptyDOMElement();
+    });
+
+    it('ignores keys while the modal is open', () => {
+        const { getCells } = renderGrid();
+
+        startGame();
+
+        fireEvent.click(cellAt(getCells(), 1, 1));
+        setModalOpen(true);
+        pressKeyDown('ArrowRight');
+        pressKeyUp('Digit5');
+
+        expect(cellAt(getCells(), 1, 1)).toBeEmptyDOMElement();
+        expect(cellAt(getCells(), 1, 2)).toBeEmptyDOMElement();
+
+        setModalOpen(false);
+        pressKeyUp('Digit5');
+
+        expect(cellAt(getCells(), 1, 1)).toHaveTextContent('5');
     });
 
     it('ignores non-digit, non-escape keys', () => {

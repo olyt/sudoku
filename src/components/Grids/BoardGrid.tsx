@@ -6,6 +6,7 @@ import {
     useCurrentBoard,
     useHints,
     useIsGameActive,
+    useModal,
 } from '../../context/AppContext';
 import { arrows, digits, escape, numpadDigits } from '../../constants/keyboard';
 import {
@@ -38,6 +39,8 @@ const BoardGrid: React.FC = () => {
     const clickedCell = useClickedCell();
     const hints = useHints();
     const isGameActive = useIsGameActive();
+    const { isOpen: isModalOpen } = useModal();
+    const isKeyboardEnabled = isGameActive && !isModalOpen;
     const dispatch = useAppDispatch();
     const digitHandlerCreator = useCellValueHandler() as THandlerCreator;
     const finishedAreas = getFinishedAreas(currentBoard);
@@ -85,7 +88,7 @@ const BoardGrid: React.FC = () => {
     });
 
     useEffect(() => {
-        if (isGameActive) {
+        if (isKeyboardEnabled) {
             document.addEventListener('keyup', onKeyUp);
             document.addEventListener('keydown', onKeyDown);
         }
@@ -94,7 +97,7 @@ const BoardGrid: React.FC = () => {
             document.removeEventListener('keyup', onKeyUp);
             document.removeEventListener('keydown', onKeyDown);
         };
-    }, [isGameActive]);
+    }, [isKeyboardEnabled]);
 
     const cells = currentBoard.map((row: number[], y: number) =>
         row.map((value, x) => {
